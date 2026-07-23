@@ -2,6 +2,7 @@ import { AfterViewInit, Directive, ElementRef, inject, OnDestroy, OnInit, ViewCh
 import { Page } from '../../service/page-model/page';
 import { Observable } from 'rxjs';
 import { LayoutSize } from '../../service/layout-size-service/layout-size';
+import { Tabulator } from 'tabulator-tables';
 
 @Directive()
 export abstract class TabellaGenerica<T> implements OnInit, AfterViewInit, OnDestroy {
@@ -13,6 +14,7 @@ export abstract class TabellaGenerica<T> implements OnInit, AfterViewInit, OnDes
   abstract campo: string;
 
   @ViewChild('containerTabella') containerTabella!: ElementRef;
+  @ViewChild('table') tableRef!: ElementRef;
 
   private resizeObserver: ResizeObserver | null = null;
   private readonly layoutSizeService = inject(LayoutSize);
@@ -22,6 +24,7 @@ export abstract class TabellaGenerica<T> implements OnInit, AfterViewInit, OnDes
   ngAfterViewInit(): void {
     this.initResizeObserver();
     this.caricaDati();
+    this.provaTabulator();
   }
 
   ngOnDestroy(): void {
@@ -93,5 +96,18 @@ export abstract class TabellaGenerica<T> implements OnInit, AfterViewInit, OnDes
       this.resizeObserver.disconnect();
       this.resizeObserver = null;
     }
+  }
+
+  provaTabulator(): void {
+    new Tabulator(this.containerTabella.nativeElement, {
+      data: [
+        { nome: "Mario", valore: 10 },
+        { nome: "Luigi", valore: 20 },
+      ],
+      columns: [
+        { title: "Nome", field: "nome" },
+        { title: "Valore", field: "valore" },
+      ],
+    });
   }
 }
