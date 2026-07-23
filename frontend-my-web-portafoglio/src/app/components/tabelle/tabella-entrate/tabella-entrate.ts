@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, } from '@angular/core';
 import { EntrataDTO, EntrataService } from '../../../service/entrata-service/entrata';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Arrow } from '../../arrow/arrow';
@@ -6,6 +6,7 @@ import { Observable } from 'rxjs';
 import { Page } from '../../../service/page-model/page';
 import { Paginazione } from '../../paginazione/paginazione';
 import { TabellaGenerica } from '../tabella-generica';
+
 
 @Component({
   selector: 'app-tabella-entrate',
