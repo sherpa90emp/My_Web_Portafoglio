@@ -1,22 +1,24 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
 import { EntrataDTO, EntrataService } from '../../../service/entrata-service/entrata';
-import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Arrow } from '../../arrow/arrow';
 import { Observable } from 'rxjs';
 import { Page } from '../../../service/page-model/page';
-import { Paginazione } from '../../paginazione/paginazione';
 import { TabellaGenerica } from '../tabella-generica';
 import { ColumnDefinition, Tabulator } from 'tabulator-tables';
 
 
 @Component({
   selector: 'app-tabella-entrate',
-  imports: [CurrencyPipe, DatePipe, Arrow, Paginazione],
+  imports: [],
   templateUrl: './tabella-entrate.html',
   styleUrl: './tabella-entrate.css',
 })
 export class TabellaEntrate extends TabellaGenerica<EntrataDTO> {
-  override fetchDati(page: number, size: number, campo: string, ordine: 'asc' | 'desc'): Observable<Page<EntrataDTO>> {
+  override fetchDati(
+    page: number, 
+    size: number, 
+    campo: string, 
+    ordine: 'asc' | 'desc',
+  ): Observable<Page<EntrataDTO>> {
     throw new Error('Method not implemented.');
   }
 
