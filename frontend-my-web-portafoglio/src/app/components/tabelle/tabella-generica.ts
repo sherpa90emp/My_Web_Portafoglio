@@ -1,34 +1,27 @@
-import { AfterViewInit, Directive, ElementRef, inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Directive, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Page } from '../../service/page-model/page';
-import { Observable } from 'rxjs';
-import { LayoutSize } from '../../service/layout-size-service/layout-size';
-import { Tabulator } from 'tabulator-tables';
+import { firstValueFrom, Observable } from 'rxjs';
+import { ColumnDefinition, Tabulator } from 'tabulator-tables';
 
 @Directive()
-export abstract class TabellaGenerica<T> implements OnInit, AfterViewInit, OnDestroy {
+export abstract class TabellaGenerica<T> implements OnInit, AfterViewInit {
   paginaData: Page<T> | null = null;
   numeroPagina = 0;
   quantitaPagina = 18;
   ordine: 'asc' | 'desc' = 'desc';
 
+
   abstract campo: string;
 
-  @ViewChild('containerTabella') containerTabella!: ElementRef;
   @ViewChild('table') tableRef!: ElementRef;
 
-  private resizeObserver: ResizeObserver | null = null;
-  private readonly layoutSizeService = inject(LayoutSize);
+  protected table: Tabulator | null = null;
+  abstract colonne: ColumnDefinition[];
 
   ngOnInit(): void {}
 
   ngAfterViewInit(): void {
-    this.initResizeObserver();
-    this.caricaDati();
-    this.provaTabulator();
-  }
-
-  ngOnDestroy(): void {
-    this.destroyResizeObserver();
+    this.initTabulator();
   }
 
   abstract fetchDati(
@@ -52,62 +45,20 @@ export abstract class TabellaGenerica<T> implements OnInit, AfterViewInit, OnDes
     this.caricaDati();
   }
 
-  paginaSuccessiva(): void {
-    if (!this.paginaData?.last) {
-      this.numeroPagina++;
-      this.caricaDati();
-    }
-  }
-
-  paginaPrecendente(): void {
-    if (!this.paginaData?.first) {
-      this.numeroPagina--;
-      this.caricaDati();
-    }
-  }
-
-  calcolaQuantitaPagina(): number {
-    const altezzaViewport = window.innerHeight;
-    const altezzaNavBar = this.layoutSizeService.getNavbarHeight();
-    const altezzaPaginazione = 2 * this.layoutSizeService.getPaginazioneHeight();
-    const altezzaDisponibile = altezzaViewport - altezzaNavBar - altezzaPaginazione;
-    console.log(altezzaDisponibile);
-    const altezzaRiga = 41;
-    return Math.max(10, Math.floor(altezzaDisponibile / altezzaRiga));
-  }
-
-  initResizeObserver(): void {
-    this.resizeObserver = new ResizeObserver(() => {
-      const nuovaQuantita = this.calcolaQuantitaPagina();
-      if (nuovaQuantita !== this.quantitaPagina) {
-        this.quantitaPagina = nuovaQuantita;
-        this.numeroPagina = 0;
-        this.caricaDati();
-      }
-    });
-
-    if (this.containerTabella?.nativeElement) {
-      this.resizeObserver.observe(this.containerTabella.nativeElement);
-    }
-  }
-
-  destroyResizeObserver(): void {
-    if (this.resizeObserver) {
-      this.resizeObserver.disconnect();
-      this.resizeObserver = null;
-    }
-  }
-
-  provaTabulator(): void {
-    new Tabulator(this.containerTabella.nativeElement, {
-      data: [
-        { nome: "Mario", valore: 10 },
-        { nome: "Luigi", valore: 20 },
-      ],
-      columns: [
-        { title: "Nome", field: "nome" },
-        { title: "Valore", field: "valore" },
-      ],
-    });
+  initTabulator(): void {
+    this.table = new Tabulator(this.tableRef.nativeElement, {
+      ajaxRequestFunc: (_url, _config, _params) =>
+        firstValueFrom(
+          this.fetchDati(this.numeroPagina, this.quantitaPagina, this.campo, this.ordine)
+        ),
+      ajaxResponse: (_url, _params, response: Page<T>) => {
+        this.paginaData = response;
+        return response.content;
+      },
+      pagination: true,
+      paginationMode: 'remote',
+      sortMode: 'remote',
+      columns: this.colonne,
+    })
   }
 }
