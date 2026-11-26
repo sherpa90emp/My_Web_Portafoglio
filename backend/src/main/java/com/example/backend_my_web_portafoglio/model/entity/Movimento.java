@@ -49,6 +49,7 @@ public class Movimento {
     /**
      * Tipo del movimento, utile per capire se è una spesa o un'entrata.
      */
+    @Enumerated(EnumType.STRING)
     private TipoTransazione tipo;
 
 }

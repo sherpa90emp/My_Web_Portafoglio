@@ -32,14 +32,12 @@ public class MovimentoController {
     @GetMapping
     public ResponseEntity<Page<MovimentoDTO>> getPaginaAllTransaction(
             @RequestParam(defaultValue = "0") @Min(0) int numeroPagina,
-            @RequestParam(defaultValue = "10") @Min(1) int quantitaPerPagina,
-            @RequestParam(defaultValue = "dataEntrata") @Pattern(regexp = "dataEntrata|importo") String campo,
+            @RequestParam(defaultValue = "10") @Min(1) int quantitaPagina,
+            @RequestParam(defaultValue = "data") @Pattern(regexp = "data|importo") String campo,
             @RequestParam(defaultValue = "desc") @Pattern(regexp = "asc|desc") String ordine
     ) {
-        Page<MovimentoDTO> movimentoDTOPage = movimentoService.getMovimentoPaginate(numeroPagina, quantitaPerPagina, campo, ordine);
+        Page<MovimentoDTO> movimentoDTOPage = movimentoService.getMovimentoPaginate(numeroPagina, quantitaPagina, campo, ordine);
 
-        return movimentoDTOPage.isEmpty()
-                ? ResponseEntity.noContent().build()
-                : ResponseEntity.ok(movimentoDTOPage);
+        return ResponseEntity.ok(movimentoDTOPage);
     }
 }

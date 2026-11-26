@@ -55,8 +55,6 @@ public class UscitaController {
     ) {
         Page<UscitaDTO> uscitaDTOPage = uscitaService.getAllUscitePaginateOrderBy(numeroPagina, quantitaPagina, campo, ordine);
 
-        return uscitaDTOPage.isEmpty()
-                ? ResponseEntity.noContent().build()
-                : ResponseEntity.ok(uscitaDTOPage);
+        return ResponseEntity.ok(uscitaDTOPage);
     }
 }
