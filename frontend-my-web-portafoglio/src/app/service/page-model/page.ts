@@ -1,12 +1,11 @@
 export interface Page<T> {
-    content: T[];
-    numeroPagina: number;
-    quantitaPagina: number;
-    campo: string;
-    ordine: string;
-    empty: boolean;
-    first: boolean;
-    last: boolean;
-    totalePagine: number;
-    totaleElementi: number;
+  content: T[];
+  empty: boolean;
+  first: boolean;
+  last: boolean;
+  number: number;
+  numberOfElements: number;
+  size: number;
+  totalElements: number;
+  totalPages: number;
 }

@@ -1,23 +1,43 @@
-import { Component, Input } from '@angular/core';
+import { Component } from '@angular/core';
 import { AllTransactionDTO, AllTransactionService } from '../../../service/allTransaction-service/all-transaction-service';
-import { Arrow } from "../../arrow/arrow";
-import { CurrencyPipe, DatePipe } from '@angular/common';
+import { Observable } from 'rxjs';
+import { Page } from '../../../service/page-model/page';
+import { TabellaGenerica } from '../tabella-generica';
+import { ColumnDefinition } from 'tabulator-tables';
 
 @Component({
   selector: 'app-tabella-all-transaction',
-  imports: [CurrencyPipe, DatePipe, Arrow],
+  imports: [],
   templateUrl: './tabella-all-transaction.html',
   styleUrl: './tabella-all-transaction.css',
 })
-export class TabellaAllTransaction {
-  @Input() allTransaction: AllTransactionDTO[] = [];
+export class TabellaAllTransaction extends TabellaGenerica<AllTransactionDTO> {
 
-  constructor(private allTransactionService: AllTransactionService) {}
+  campo: 'data' | 'importo' = 'data';
 
-  ngOnInit(): void {
-    this.allTransactionService.getAllTransaction().subscribe({
-      next: (data) => (this.allTransaction= data),
-      error: (error) => console.error('Errore nel caricamento dei dati.', error)
-    });
+  colonne: ColumnDefinition[] = [
+    { title: "Data", field: "data" },
+    { title: "Importo", field: "importo" },
+    { title: "Descrizione", field: "descrizione", headerSort: false },
+    { title: "Categoria", field: "categoria", headerSort: false },
+    { title: "Tipo", field: "tipo", headerSort: false },
+  ];
+
+  constructor(private allTransactionService: AllTransactionService) {
+    super();
   }
+
+  override fetchDati(
+      page: number,
+      size: number,
+      campo: string,
+      ordine: 'asc' | 'desc',
+    ): Observable<Page<AllTransactionDTO>> {
+      return this.allTransactionService.getPaginaAllTransaction(
+        page,
+        size,
+        campo as 'data' | 'importo',
+        ordine
+      );
+    }
 }

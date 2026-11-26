@@ -1,7 +1,7 @@
 import { AfterViewInit, Directive, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Page } from '../../service/page-model/page';
 import { firstValueFrom, Observable } from 'rxjs';
-import { ColumnDefinition, Tabulator } from 'tabulator-tables';
+import { ColumnDefinition, TabulatorFull as Tabulator } from 'tabulator-tables';
 
 @Directive()
 export abstract class TabellaGenerica<T> implements OnInit, AfterViewInit {
@@ -47,18 +47,32 @@ export abstract class TabellaGenerica<T> implements OnInit, AfterViewInit {
 
   initTabulator(): void {
     this.table = new Tabulator(this.tableRef.nativeElement, {
-      ajaxRequestFunc: (_url, _config, _params) =>
-        firstValueFrom(
-          this.fetchDati(this.numeroPagina, this.quantitaPagina, this.campo, this.ordine)
-        ),
-      ajaxResponse: (_url, _params, response: Page<T>) => {
-        this.paginaData = response;
-        return response.content;
-      },
+      ajaxURL: 'http://placeholder',
       pagination: true,
       paginationMode: 'remote',
+      paginationSize: this.quantitaPagina,
       sortMode: 'remote',
+      layout: 'fitColumns',
       columns: this.colonne,
+      ajaxRequestFunc: (_url, _config, _params) => {
+        this.numeroPagina = _params.page ? _params.page - 1 : 0;
+        this.quantitaPagina = _params.size || this.quantitaPagina;
+
+        if (_params.sort && _params.sort.length > 0) {
+          this.campo = _params.sort[0].field;
+          this.ordine = _params.sort[0].dir;
+        }
+        return firstValueFrom(
+          this.fetchDati(this.numeroPagina, this.quantitaPagina, this.campo, this.ordine)
+        )
+      },
+      ajaxResponse: (_url, _params, response: Page<T>) => {
+        this.paginaData = response;
+        return {
+          last_page: response ? response.totalPages : 1,
+          data: response ? response.content : []
+        };
+      }
     })
   }
 }

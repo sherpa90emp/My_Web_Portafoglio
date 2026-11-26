@@ -1,9 +1,9 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { EntrataDTO, EntrataService } from '../../../service/entrata-service/entrata';
 import { Observable } from 'rxjs';
 import { Page } from '../../../service/page-model/page';
 import { TabellaGenerica } from '../tabella-generica';
-import { ColumnDefinition, Tabulator } from 'tabulator-tables';
+import { ColumnDefinition } from 'tabulator-tables';
 
 
 @Component({
@@ -13,46 +13,30 @@ import { ColumnDefinition, Tabulator } from 'tabulator-tables';
   styleUrl: './tabella-entrate.css',
 })
 export class TabellaEntrate extends TabellaGenerica<EntrataDTO> {
-  override fetchDati(
-    page: number, 
-    size: number, 
-    campo: string, 
-    ordine: 'asc' | 'desc',
-  ): Observable<Page<EntrataDTO>> {
-    throw new Error('Method not implemented.');
-  }
 
-  @ViewChild('table') tableReff!: ElementRef;
-  
   campo: 'dataEntrata' | 'importo' = 'dataEntrata';
-
-  override table: Tabulator | null = null;
 
   colonne: ColumnDefinition[] = [
     { title: "Data", field: "dataEntrata" },
     { title: "Importo", field: "importo" },
-    { title: "Descrizione", field: "descrizione" },
-  ];  
+    { title: "Descrizione", field: "descrizione", headerSort: false },
+  ];
 
   constructor(private entrataService: EntrataService) {
     super();
   }
 
-  override ngAfterViewInit(): void {
-    this.entrataService.getEntrate().subscribe({
-      next: (dati) => this.creaTabulator(dati),
-      error: (err) => console.error('Errore nel caricamento entrate', err),
-    });
-  }
-
-  creaTabulator(dati: EntrataDTO[]): void {
-    this.table = new Tabulator(this.tableReff.nativeElement, {
-      data: dati,
-      columns: this.colonne,
-      pagination: true,
-      paginationMode: 'local',
-      paginationSize: 18,
-      layout: 'fitColumns',
-    });
+  override fetchDati(
+    page: number,
+    size: number,
+    campo: string,
+    ordine: 'asc' | 'desc',
+  ): Observable<Page<EntrataDTO>> {
+    return this.entrataService.getPaginaEntrate(
+      page,
+      size,
+      campo as 'dataEntrata' | 'importo',
+      ordine
+    );
   }
 }
