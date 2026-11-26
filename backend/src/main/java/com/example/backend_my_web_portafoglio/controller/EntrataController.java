@@ -48,7 +48,7 @@ public class EntrataController {
      * - 200 OK con la lista di tutte le entrate
      * - 204 No Content se la lista è vuota, ovvero non esistono entrate
      */
-    @GetMapping("/page")
+    @GetMapping(value = "/page")
     public ResponseEntity<Page<EntrataDTO>> getPaginaEntrate(
             @RequestParam(defaultValue = "0") @Min(0) int numeroPagina,
             @RequestParam(defaultValue = "10") @Min(1) int quantitaPagina,
@@ -57,8 +57,6 @@ public class EntrataController {
     ) {
         Page<EntrataDTO> entrataDTOPage = entrataService.getAllEntratePaginateOrderBy(numeroPagina, quantitaPagina, campo, ordine);
 
-        return entrataDTOPage.isEmpty()
-                ? ResponseEntity.noContent().build()
-                : ResponseEntity.ok(entrataDTOPage);
+        return ResponseEntity.ok(entrataDTOPage);
     }
 }

@@ -1,6 +1,8 @@
 package com.example.backend_my_web_portafoglio.model.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -9,6 +11,8 @@ import java.util.Date;
  * Entità rappresentate una singola entrata registrata nel DB.
  * Mappa la tabella {@code entrate} del DB.
  */
+@Getter
+@Setter
 @Entity
 @Table(name = "entrate")
 public class Entrata {
@@ -40,35 +44,4 @@ public class Entrata {
     @Column(name = "data_entrata")
     private Date dataEntrata;
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public BigDecimal getImporto() {
-        return importo;
-    }
-
-    public void setImporto(BigDecimal importo) {
-        this.importo = importo;
-    }
-
-    public String getDescrizione() {
-        return descrizione;
-    }
-
-    public void setDescrizione(String descrizione) {
-        this.descrizione = descrizione;
-    }
-
-    public Date getDataEntrata() {
-        return dataEntrata;
-    }
-
-    public void setDataEntrata(Date dataEntrata) {
-        this.dataEntrata = dataEntrata;
-    }
 }

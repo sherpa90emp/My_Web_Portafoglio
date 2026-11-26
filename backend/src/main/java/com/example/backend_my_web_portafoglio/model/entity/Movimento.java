@@ -2,11 +2,15 @@ package com.example.backend_my_web_portafoglio.model.entity;
 
 import com.example.backend_my_web_portafoglio.model.enums.TipoTransazione;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 import org.hibernate.annotations.Immutable;
 
 import java.math.BigDecimal;
 import java.util.Date;
 
+@Setter
+@Getter
 @Entity
 @Table(name = "vista_movimenti")
 @Immutable
@@ -47,51 +51,4 @@ public class Movimento {
      */
     private TipoTransazione tipo;
 
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public Date getData() {
-        return data;
-    }
-
-    public void setData(Date data) {
-        this.data = data;
-    }
-
-    public BigDecimal getImporto() {
-        return importo;
-    }
-
-    public void setImporto(BigDecimal importo) {
-        this.importo = importo;
-    }
-
-    public String getDescrizione() {
-        return descrizione;
-    }
-
-    public void setDescrizione(String descrizione) {
-        this.descrizione = descrizione;
-    }
-
-    public String getCategoria() {
-        return categoria;
-    }
-
-    public void setCategoria(String categoria) {
-        this.categoria = categoria;
-    }
-
-    public TipoTransazione getTipo() {
-        return tipo;
-    }
-
-    public void setTipo(TipoTransazione tipo) {
-        this.tipo = tipo;
-    }
 }

@@ -5,6 +5,8 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -13,6 +15,8 @@ import java.util.Date;
  * Data Transfer Object dell'entità {@link Entrata}.
  * Utilizzato per trasferire dati tra i vari livelli dell'app senza esporre l'entità.
  */
+@Setter
+@Getter
 public class EntrataDTO {
     /**
      * ID univoco dell'entrata, corrispondente al campo {@code id_entrate} dell'entità.
@@ -59,35 +63,4 @@ public class EntrataDTO {
         this.dataEntrata = dataEntrata;
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public BigDecimal getImporto() {
-        return importo;
-    }
-
-    public void setImporto(BigDecimal importo) {
-        this.importo = importo;
-    }
-
-    public String getDescrizione() {
-        return descrizione;
-    }
-
-    public void setDescrizione(String descrizione) {
-        this.descrizione = descrizione;
-    }
-
-    public Date getDataEntrata() {
-        return dataEntrata;
-    }
-
-    public void setDataEntrata(Date dataEntrata) {
-        this.dataEntrata = dataEntrata;
-    }
 }

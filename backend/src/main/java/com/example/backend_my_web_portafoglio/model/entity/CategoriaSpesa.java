@@ -2,6 +2,8 @@ package com.example.backend_my_web_portafoglio.model.entity;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.List;
 
@@ -11,6 +13,8 @@ import java.util.List;
  */
 @Entity
 @Table(name = "categorie_spesa")
+@Getter
+@Setter
 public class CategoriaSpesa {
 
     /**
@@ -36,27 +40,4 @@ public class CategoriaSpesa {
     @JsonBackReference("spese_effettuate-categorie_spesa")
     private List<Uscita> uscite;
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getCategoria() {
-        return categoria;
-    }
-
-    public void setCategoria(String categoria) {
-        this.categoria = categoria;
-    }
-
-    public List<Uscita> getUscite() {
-        return uscite;
-    }
-
-    public void setUscite(List<Uscita> uscite) {
-        this.uscite = uscite;
-    }
 }

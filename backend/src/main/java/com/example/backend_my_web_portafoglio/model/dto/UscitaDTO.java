@@ -2,6 +2,8 @@ package com.example.backend_my_web_portafoglio.model.dto;
 
 import com.example.backend_my_web_portafoglio.model.entity.Uscita;
 import jakarta.validation.constraints.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -10,6 +12,8 @@ import java.util.Date;
  * Data Transfer Object dell'entità {@link Uscita}.
  * Utilizzato per trasferire i dati tra i vari livelli dell'app senza esporre l'entità.
  */
+@Setter
+@Getter
 public class UscitaDTO {
     /**
      * ID univoco dell'uscita, corrisponde al campo {@code id_spesa} dell'entità.
@@ -64,43 +68,4 @@ public class UscitaDTO {
         this.categoriaSpesa = categoriaSpesa;
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public Date getDataSpesa() {
-        return dataSpesa;
-    }
-
-    public void setDataSpesa(Date dataSpesa) {
-        this.dataSpesa = dataSpesa;
-    }
-
-    public BigDecimal getImporto() {
-        return importo;
-    }
-
-    public void setImporto(BigDecimal importo) {
-        this.importo = importo;
-    }
-
-    public String getDescrizione() {
-        return descrizione;
-    }
-
-    public void setDescrizione(String descrizione) {
-        this.descrizione = descrizione;
-    }
-
-    public String getCategoriaSpesa() {
-        return categoriaSpesa;
-    }
-
-    public void setCategoriaSpesa(String categoriaSpesa) {
-        this.categoriaSpesa = categoriaSpesa;
-    }
 }

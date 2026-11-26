@@ -4,6 +4,8 @@ import com.example.backend_my_web_portafoglio.model.entity.Entrata;
 import com.example.backend_my_web_portafoglio.model.entity.Uscita;
 import com.example.backend_my_web_portafoglio.model.enums.TipoTransazione;
 import jakarta.validation.constraints.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -12,6 +14,8 @@ import java.util.Date;
  * Data Transfer Object nato dall'unione delle entità {@link Uscita} e {@link Entrata}.
  * Utilizzato per trasferire i dati tra i vari livelli dell'app senza esporre le entità originali.
  */
+@Setter
+@Getter
 public class MovimentoDTO {
     /**
      * Identificativo univoco della transazione, corrispondente all'ID dell'entità di origine ({@link Entrata} o {@link Uscita}).
@@ -78,51 +82,4 @@ public class MovimentoDTO {
         this.tipo = tipo;
     }
 
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public BigDecimal getImporto() {
-        return importo;
-    }
-
-    public void setImporto(BigDecimal importo) {
-        this.importo = importo;
-    }
-
-    public String getDescrizione() {
-        return descrizione;
-    }
-
-    public void setDescrizione(String descrizione) {
-        this.descrizione = descrizione;
-    }
-
-    public Date getData() {
-        return data;
-    }
-
-    public void setData(Date data) {
-        this.data = data;
-    }
-
-    public String getCategoria() {
-        return categoria;
-    }
-
-    public void setCategoria(String categoria) {
-        this.categoria = categoria;
-    }
-
-    public TipoTransazione getTipo() {
-        return tipo;
-    }
-
-    public void setTipo(TipoTransazione tipo) {
-        this.tipo = tipo;
-    }
 }

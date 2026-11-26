@@ -4,11 +4,15 @@ import com.example.backend_my_web_portafoglio.model.entity.CategoriaSpesa;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * Data Transfer Object dell'entità {@link CategoriaSpesa}.
  * Utilizzato per trasferire dati tra i vari livelli dell'app senza esporre l'entità.
  */
+@Setter
+@Getter
 public class CategoriaSpesaDTO {
     /**
      * ID univoco della categoria di spesa, corrispondente al campo dell'entità {@code id_categoria}.
@@ -40,19 +44,4 @@ public class CategoriaSpesaDTO {
         this.categoria = categoria;
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getCategoria() {
-        return categoria;
-    }
-
-    public void setCategoria(String categoria) {
-        this.categoria = categoria;
-    }
 }
